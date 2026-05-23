@@ -101,26 +101,49 @@ input:checked + .slider:before { transform: translateX(14px); }
 /* In-Field Trigger */
 .field-quick-trigger {
   position: absolute;
-  width: 24px;
-  height: 24px;
+  width: 30px;
+  height: 30px;
   background: #2563eb;
-  border-radius: 4px;
+  border-radius: 6px;
   cursor: pointer;
   display: flex;
   align-items: center;
   justify-content: center;
-  box-shadow: 0 2px 6px rgba(0,0,0,0.15);
+  box-shadow: 0 4px 10px rgba(0,0,0,0.2);
   z-index: 2147483647;
-  transition: opacity 0.2s, transform 0.2s;
+  transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
   pointer-events: auto;
+  border: 2px solid white;
 }
 
 .field-quick-trigger:hover {
-  transform: scale(1.1);
+  transform: scale(1.15) rotate(5deg);
   background: #1d4ed8;
+  box-shadow: 0 6px 15px rgba(37, 99, 235, 0.4);
+}
+
+.field-quick-trigger::after {
+  content: "Open Prompt Builder";
+  position: absolute;
+  bottom: 110%;
+  right: 0;
+  background: #1e293b;
+  color: white;
+  padding: 4px 8px;
+  border-radius: 4px;
+  font-size: 10px;
+  white-space: nowrap;
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity 0.2s;
+}
+
+.field-quick-trigger:hover::after {
+  opacity: 1;
+  visibility: visible;
 }
 
 .field-quick-trigger img {
-  width: 16px;
-  height: 16px;
+  width: 20px;
+  height: 20px;
 }

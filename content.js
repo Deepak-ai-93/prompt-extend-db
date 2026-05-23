@@ -200,8 +200,9 @@
     if (activeTarget) {
       const rect = activeTarget.getBoundingClientRect();
       quickTrigger.style.display = 'flex';
-      quickTrigger.style.top = `${window.scrollY + rect.top + 5}px`;
-      quickTrigger.style.left = `${window.scrollX + rect.right - 30}px`;
+      // Position slightly inside the top-right corner of the actual visible area
+      quickTrigger.style.top = `${window.scrollY + rect.top + 8}px`;
+      quickTrigger.style.left = `${window.scrollX + rect.right - 40}px`;
     } else {
       quickTrigger.style.display = 'none';
     }
