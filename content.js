@@ -123,8 +123,8 @@
       prompt = p.filter(x => x).join(', ');
     }
 
-    doInsertion(prompt.trim());
-    shadow.getElementById('st-status').textContent = 'Inserted!';
+    const success = doInsertion(prompt.trim());
+    shadow.getElementById('st-status').textContent = success ? 'Inserted!' : 'Could not find textarea';
     setTimeout(() => { shadow.getElementById('st-status').textContent = ''; }, 2000);
   };
 
@@ -133,17 +133,32 @@
   // Voice Logic
   shadow.querySelectorAll('.voice-btn').forEach(btn => {
     btn.onclick = () => {
-      const recognition = new (window.SpeechRecognition || window.webkitSpeechRecognition)();
+      const SpeechRecognition = window.SpeechRecognition || window.webkitSpeechRecognition;
+      if (!SpeechRecognition) {
+        shadow.getElementById('st-status').textContent = 'Voice not supported';
+        return;
+      }
+      
+      const recognition = new SpeechRecognition();
       recognition.lang = navigator.language;
       recognition.start();
       btn.classList.add('recording');
+      
       recognition.onresult = (e) => {
         const val = e.results[0][0].transcript;
         const target = shadow.getElementById(btn.dataset.target);
         target.value = val;
         target.dispatchEvent(new Event('input', { bubbles: true }));
       };
-      recognition.onend = () => btn.classList.remove('recording');
+      
+      recognition.onerror = (e) => {
+        console.error('Speech recognition error', e.error);
+        shadow.getElementById('st-status').textContent = 'Voice error: ' + e.error;
+      };
+      
+      recognition.onend = () => {
+        btn.classList.remove('recording');
+      };
     };
   });
 })();
