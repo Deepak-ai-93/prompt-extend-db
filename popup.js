@@ -150,62 +150,6 @@ document.addEventListener('DOMContentLoaded', () => {
     return prompt.trim();
   };
 
-  // Voice Recognition Logic
-  const setupVoice = () => {
-    const SpeechRecognition = window.SpeechRecognition || window.webkitSpeechRecognition;
-    if (!SpeechRecognition) {
-      document.querySelectorAll('.voice-btn').forEach(btn => btn.style.display = 'none');
-      return;
-    }
-
-    const recognition = new SpeechRecognition();
-    recognition.continuous = false;
-    recognition.interimResults = false;
-    recognition.lang = 'en-US'; // Default, will try to auto-detect if possible
-
-    let activeTarget = null;
-    let activeBtn = null;
-
-    document.querySelectorAll('.voice-btn').forEach(btn => {
-      btn.addEventListener('click', () => {
-        if (activeBtn === btn) {
-          recognition.stop();
-          return;
-        }
-        
-        activeTarget = document.getElementById(btn.dataset.target);
-        activeBtn = btn;
-        
-        // Use browser language or let user speak naturally
-        recognition.lang = navigator.language; 
-        recognition.start();
-        btn.classList.add('recording');
-        showStatus('Listening...');
-      });
-    });
-
-    recognition.onresult = (event) => {
-      const transcript = event.results[0][0].transcript;
-      if (activeTarget) {
-        activeTarget.value = transcript;
-        activeTarget.dispatchEvent(new Event('input', { bubbles: true }));
-      }
-    };
-
-    recognition.onend = () => {
-      if (activeBtn) activeBtn.classList.remove('recording');
-      activeBtn = null;
-      activeTarget = null;
-    };
-
-    recognition.onerror = (event) => {
-      console.error('Speech recognition error', event.error);
-      showStatus('Voice error: ' + event.error);
-    };
-  };
-
-  setupVoice();
-
   const showStatus = (msg) => {
     const status = document.getElementById('status');
     status.textContent = msg;

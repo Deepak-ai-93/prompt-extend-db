@@ -34,19 +34,19 @@
       </div>
 
       <div id="st-text" class="tab-content active">
-        <div class="input-group"><label>Role</label><div class="input-wrapper"><input id="st-role" placeholder="e.g., Expert AI"><button class="voice-btn" data-target="st-role">🎤</button></div></div>
-        <div class="input-group"><label>Context</label><div class="input-wrapper"><textarea id="st-context" placeholder="e.g., Research task"></textarea><button class="voice-btn" data-target="st-context">🎤</button></div></div>
-        <div class="input-group"><label>Task</label><div class="input-wrapper"><textarea id="st-task" placeholder="e.g., Analyze this data"></textarea><button class="voice-btn" data-target="st-task">🎤</button></div></div>
-        <div class="input-group"><label>Format</label><div class="input-wrapper"><input id="st-format" placeholder="e.g., Summary"><button class="voice-btn" data-target="st-format">🎤</button></div></div>
-        <div class="input-group"><label>Tone</label><div class="input-wrapper"><input id="st-tone" placeholder="e.g., Academic"><button class="voice-btn" data-target="st-tone">🎤</button></div></div>
+        <div class="input-group"><label>Role</label><input id="st-role" placeholder="e.g., Expert AI"></div>
+        <div class="input-group"><label>Context</label><textarea id="st-context" placeholder="e.g., Research task"></textarea></div>
+        <div class="input-group"><label>Task</label><textarea id="st-task" placeholder="e.g., Analyze this data"></textarea></div>
+        <div class="input-group"><label>Format</label><input id="st-format" placeholder="e.g., Summary"></div>
+        <div class="input-group"><label>Tone</label><input id="st-tone" placeholder="e.g., Academic"></div>
       </div>
 
       <div id="st-image" class="tab-content">
-        <div class="input-group"><label>Subject</label><div class="input-wrapper"><textarea id="st-img-subject"></textarea><button class="voice-btn" data-target="st-img-subject">🎤</button></div></div>
-        <div class="input-group"><label>Style</label><div class="input-wrapper"><input id="st-img-style"></input><button class="voice-btn" data-target="st-img-style">🎤</button></div></div>
-        <div class="input-group"><label>Composition</label><div class="input-wrapper"><input id="st-img-composition"></input><button class="voice-btn" data-target="st-img-composition">🎤</button></div></div>
-        <div class="input-group"><label>Lighting</label><div class="input-wrapper"><input id="st-img-lighting"></input><button class="voice-btn" data-target="st-img-lighting">🎤</button></div></div>
-        <div class="input-group"><label>Quality</label><div class="input-wrapper"><input id="st-img-quality"></input><button class="voice-btn" data-target="st-img-quality">🎤</button></div></div>
+        <div class="input-group"><label>Subject</label><textarea id="st-img-subject"></textarea></div>
+        <div class="input-group"><label>Style</label><input id="st-img-style"></div>
+        <div class="input-group"><label>Composition</label><input id="st-img-composition"></div>
+        <div class="input-group"><label>Lighting</label><input id="st-img-lighting"></div>
+        <div class="input-group"><label>Quality</label><input id="st-img-quality"></div>
       </div>
       
       <div id="st-status" class="status-msg"></div>
@@ -129,38 +129,6 @@
   };
 
   shadow.getElementById('st-insert-btn').onclick = insertPrompt;
-
-  // Voice Logic
-  shadow.querySelectorAll('.voice-btn').forEach(btn => {
-    btn.onclick = () => {
-      const SpeechRecognition = window.SpeechRecognition || window.webkitSpeechRecognition;
-      if (!SpeechRecognition) {
-        shadow.getElementById('st-status').textContent = 'Voice not supported';
-        return;
-      }
-      
-      const recognition = new SpeechRecognition();
-      recognition.lang = navigator.language;
-      recognition.start();
-      btn.classList.add('recording');
-      
-      recognition.onresult = (e) => {
-        const val = e.results[0][0].transcript;
-        const target = shadow.getElementById(btn.dataset.target);
-        target.value = val;
-        target.dispatchEvent(new Event('input', { bubbles: true }));
-      };
-      
-      recognition.onerror = (e) => {
-        console.error('Speech recognition error', e.error);
-        shadow.getElementById('st-status').textContent = 'Voice error: ' + e.error;
-      };
-      
-      recognition.onend = () => {
-        btn.classList.remove('recording');
-      };
-    };
-  });
 })();
 
 // Reusable insertion logic
