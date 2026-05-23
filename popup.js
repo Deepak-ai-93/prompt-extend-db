@@ -50,6 +50,27 @@ document.addEventListener('DOMContentLoaded', () => {
       format: 'Markdown.',
       tone: 'Informative and conversational.'
     },
+    social: {
+      'img-subject': 'A vibrant and energetic scene showing diverse people collaborating in a modern tech office',
+      'img-style': 'Vivid digital photography, saturated colors, modern aesthetic',
+      'img-composition': 'Eye-level, dynamic angles, lifestyle photography',
+      'img-lighting': 'Bright natural light, warm highlights',
+      'img-quality': 'Highly detailed, optimized for Instagram, sharp focus'
+    },
+    banner: {
+      'img-subject': 'An abstract minimalist background with soft flowing shapes and plenty of empty space',
+      'img-style': 'Vector illustration, clean lines, corporate blue palette',
+      'img-composition': 'Wide aspect ratio, copy space on the right, panoramic',
+      'img-lighting': 'Soft diffused lighting, subtle gradients',
+      'img-quality': '4k resolution, clean and crisp, professional'
+    },
+    website: {
+      'img-subject': 'A high-end modern laptop on a clean wooden desk with a small plant',
+      'img-style': 'Minimalist product photography, Apple aesthetic',
+      'img-composition': 'Top-down view, centered, clean margins',
+      'img-lighting': 'Soft window light, natural shadows',
+      'img-quality': 'Masterpiece, studio quality, ultra-detailed textures'
+    },
     portrait: {
       'img-subject': 'A weathered fisherman with deep wrinkles and kind eyes',
       'img-style': 'Hyper-realistic photography, 85mm lens',
