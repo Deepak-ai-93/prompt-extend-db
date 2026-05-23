@@ -1,0 +1,32 @@
+{
+  "manifest_version": 3,
+  "name": "AI Prompt Engineer",
+  "version": "1.0.0",
+  "description": "Create structured prompts for ChatGPT, Claude, and Gemini using a proven formula.",
+  "permissions": ["storage", "activeTab", "clipboardWrite"],
+  "action": {
+    "default_popup": "popup.html",
+    "default_icon": "icon.svg"
+  },
+  "content_scripts": [
+    {
+      "matches": [
+        "https://chatgpt.com/*",
+        "https://chat.openai.com/*",
+        "https://claude.ai/*",
+        "https://gemini.google.com/*",
+        "https://quillbot.com/*"
+      ],
+      "js": ["content.js"]
+    }
+  ],
+  "web_accessible_resources": [
+    {
+      "resources": ["icon.svg", "sidebar.css"],
+      "matches": ["<all_urls>"]
+    }
+  ],
+  "background": {
+    "service_worker": "background.js"
+  }
+}

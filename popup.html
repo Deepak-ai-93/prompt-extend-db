@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="stylesheet" href="popup.css">
+  <title>AI Prompt Engineer</title>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <h1>AI Prompt Engineer</h1>
+      <p>Structured Prompt Builder</p>
+    </header>
+
+    <div class="tabs">
+      <button class="tab-btn active" data-tab="text-tab">Text Prompt</button>
+      <button class="tab-btn" data-tab="image-tab">Image Prompt</button>
+    </div>
+
+    <div class="template-section">
+      <div class="template-row">
+        <label for="template-select">Templates</label>
+        <select id="template-select">
+          <option value="">-- Choose a Template --</option>
+          <option value="marketing">Marketing Strategist</option>
+          <option value="coding">Code Assistant</option>
+          <option value="writing">Content Writer</option>
+          <option value="portrait">Realistic Portrait (Image)</option>
+          <option value="landscape">Sci-Fi Landscape (Image)</option>
+        </select>
+      </div>
+      <div class="translate-row">
+        <label class="switch-container">
+          <input type="checkbox" id="translate-toggle">
+          <span class="slider"></span>
+        </label>
+        <span class="translate-label">Translate to English on Copy/Insert</span>
+      </div>
+    </div>
+
+    <div id="text-tab" class="tab-content active">
+      <main>
+        <div class="input-group">
+          <label for="role">Role</label>
+          <div class="input-wrapper">
+            <input type="text" id="role" class="text-field" placeholder="e.g., Senior Marketing Strategist">
+            <button class="voice-btn" data-target="role" title="Voice Input">🎤</button>
+          </div>
+        </div>
+
+        <div class="input-group">
+          <label for="context">Context</label>
+          <div class="input-wrapper">
+            <textarea id="context" class="text-field" placeholder="e.g., I run a SaaS startup for developers"></textarea>
+            <button class="voice-btn" data-target="context" title="Voice Input">🎤</button>
+          </div>
+        </div>
+
+        <div class="input-group">
+          <label for="task">Task</label>
+          <div class="input-wrapper">
+            <textarea id="task" class="text-field" placeholder="e.g., Create a 30-day growth strategy"></textarea>
+            <button class="voice-btn" data-target="task" title="Voice Input">🎤</button>
+          </div>
+        </div>
+
+        <div class="input-group">
+          <label for="format">Output Format</label>
+          <div class="input-wrapper">
+            <input type="text" id="format" class="text-field" placeholder="e.g., Table format">
+            <button class="voice-btn" data-target="format" title="Voice Input">🎤</button>
+          </div>
+        </div>
+
+        <div class="input-group">
+          <label for="tone">Tone</label>
+          <div class="input-wrapper">
+            <input type="text" id="tone" class="text-field" placeholder="e.g., Professional and concise">
+            <button class="voice-btn" data-target="tone" title="Voice Input">🎤</button>
+          </div>
+        </div>
+      </main>
+    </div>
+
+    <div id="image-tab" class="tab-content">
+      <main>
+        <div class="input-group">
+          <label for="img-subject">Subject</label>
+          <div class="input-wrapper">
+            <textarea id="img-subject" class="image-field" placeholder="e.g., A futuristic cyberpunk city at night"></textarea>
+            <button class="voice-btn" data-target="img-subject" title="Voice Input">🎤</button>
+          </div>
+        </div>
+
+        <div class="input-group">
+          <label for="img-style">Style</label>
+          <div class="input-wrapper">
+            <input type="text" id="img-style" class="image-field" placeholder="e.g., Digital art, cinematic, oil painting">
+            <button class="voice-btn" data-target="img-style" title="Voice Input">🎤</button>
+          </div>
+        </div>
+
+        <div class="input-group">
+          <label for="img-composition">Composition</label>
+          <div class="input-wrapper">
+            <input type="text" id="img-composition" class="image-field" placeholder="e.g., Wide angle, rule of thirds, close-up">
+            <button class="voice-btn" data-target="img-composition" title="Voice Input">🎤</button>
+          </div>
+        </div>
+
+        <div class="input-group">
+          <label for="img-lighting">Lighting</label>
+          <div class="input-wrapper">
+            <input type="text" id="img-lighting" class="image-field" placeholder="e.g., Golden hour, neon lights, soft shadows">
+            <button class="voice-btn" data-target="img-lighting" title="Voice Input">🎤</button>
+          </div>
+        </div>
+
+        <div class="input-group">
+          <label for="img-quality">Quality/Details</label>
+          <div class="input-wrapper">
+            <input type="text" id="img-quality" class="image-field" placeholder="e.g., 8k, highly detailed, photorealistic">
+            <button class="voice-btn" data-target="img-quality" title="Voice Input">🎤</button>
+          </div>
+        </div>
+      </main>
+    </div>
+
+    <footer>
+      <button id="insert-btn" class="primary-btn">Insert Prompt</button>
+      <button id="copy-btn" class="secondary-btn">Copy to Clipboard</button>
+    </footer>
+
+    <div id="status" class="status-msg"></div>
+  </div>
+  <script src="popup.js"></script>
+</body>
+</html>
