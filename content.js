@@ -77,6 +77,13 @@
   
   shadow.appendChild(sidebar);
   shadow.appendChild(toggle);
+
+  const quickTrigger = document.createElement('div');
+  quickTrigger.className = 'field-quick-trigger';
+  quickTrigger.style.display = 'none';
+  quickTrigger.innerHTML = `<img src="${chrome.runtime.getURL('icon.svg')}">`;
+  shadow.appendChild(quickTrigger);
+
   document.body.appendChild(container);
 
   // Logic
@@ -173,6 +180,40 @@
   };
 
   shadow.getElementById('st-insert-btn').onclick = insertPrompt;
+
+  // In-Field Quick Trigger Logic
+  const updateQuickTrigger = () => {
+    const selectors = ['#prompt-textarea', 'div[contenteditable="true"]', 'div.ql-editor', 'textarea[aria-label="Enter a prompt here"]', 'textarea'];
+    let activeTarget = null;
+
+    for (const selector of selectors) {
+      const elements = document.querySelectorAll(selector);
+      for (const el of elements) {
+        if (el.offsetWidth > 0 || el.offsetHeight > 0) {
+          activeTarget = el;
+          break;
+        }
+      }
+      if (activeTarget) break;
+    }
+
+    if (activeTarget) {
+      const rect = activeTarget.getBoundingClientRect();
+      quickTrigger.style.display = 'flex';
+      quickTrigger.style.top = `${window.scrollY + rect.top + 5}px`;
+      quickTrigger.style.left = `${window.scrollX + rect.right - 30}px`;
+    } else {
+      quickTrigger.style.display = 'none';
+    }
+  };
+
+  quickTrigger.onclick = () => sidebar.classList.add('open');
+
+  // Watch for focus and scroll
+  window.addEventListener('focusin', updateQuickTrigger);
+  window.addEventListener('scroll', updateQuickTrigger);
+  window.addEventListener('resize', updateQuickTrigger);
+  setInterval(updateQuickTrigger, 1000); // Poll for dynamic changes
 })();
 
 // Reusable insertion logic
